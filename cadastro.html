@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Netflix Simples</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #141414;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .signup-container {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .signup-container h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .signup-container input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 4px;
+            background-color: #333;
+            color: white;
+        }
+
+        .signup-container button {
+            width: 100%;
+            padding: 12px;
+            background-color: #e50914;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .signup-container button:hover {
+            background-color: #f6121d;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .login-link a {
+            color: #fff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-container">
+        <h1>Crie sua conta</h1>
+        <input type="text" id="name" placeholder="Nome completo">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Senha">
+        <input type="password" id="confirm" placeholder="Confirme a senha">
+        <button onclick="cadastrar()">Cadastrar</button>
+        <div class="login-link">
+            Já tem uma conta? <a href="/index.html">Entrar</a>
+        </div>
+    </div>
+
+    <script>
+        function cadastrar() {
+            const nome = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('password').value;
+            const confirmacao = document.getElementById('confirm').value;
+
+            if (!nome | !email | !senha | !confirmacao) {
+                alert("Por favor preencha todos os campos.");
+                return
+            }   
+                
+            if (senha !== confirmacao) {
+                alert("As senhas não coincidem.");
+                return
+            }
+
+            alert("Cadastro simulado com sucesso!")
+        }
+    </script>
+    
+</body>
+
+</html>
